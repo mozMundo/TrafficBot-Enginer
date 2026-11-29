@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Refresh Iframe + Contador</title>
+    <style>
+        body { text-align: center; font-family: Arial; margin-top: 30px; }
+        #banner-frame {
+            width: 728px;
+            height: 90px;
+            border: 2px solid #333;
+        }
+        #contador {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 15px;
+            color: #cc0000;
+        }
+    </style>
+</head>
+<body>
+
+<iframe id="banner-frame" src="https://exemplo.com/banner.html" width="728" height="90"></iframe>
+
+<div id="contador">Impressões: 0</div>
+
+<script>
+    (function() {
+        const iframe = document.getElementById('banner-frame');
+        const contadorEl = document.getElementById('contador');
+        let impressoes = 0;
+
+        function refreshIframe() {
+            // Pega a URL do iframe e força recarregamento
+            const urlAtual = iframe.src.split('?')[0];
+            iframe.src = urlAtual + '?t=' + Date.now();
+
+            impressoes++;
+            contadorEl.textContent = 'Impressões: ' + impressoes;
+            console.log('Iframe refresh #' + impressoes);
+        }
+
+        setInterval(refreshIframe, 4000);
+    })();
+</script>
+
+</body>
+</html>
